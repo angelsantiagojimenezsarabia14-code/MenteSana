@@ -2,7 +2,7 @@
 session_start();
 require_once 'conexion.php';
 
-// Protección RBAC: Solo especialistas y administradores pueden publicar
+
 $rol = $_SESSION['usuario_rol'] ?? null;
 if (!isset($_SESSION['usuario_id']) || ($rol !== 'especialista' && $rol !== 'admin')) {
     header('Location: index.php');
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdfRuta    = null;
         $errorArchivo = '';
 
-        // 1. Validación y subida de Imagen (Opcional, máx 3MB)
+    
         if (!empty($_FILES['imagen']['name'])) {
             $extImg = strtolower(pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION));
             $permitidasImg = ['jpg', 'jpeg', 'png', 'webp'];
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // 2. Validación y subida de PDF (Opcional, máx 5MB)
+    
         if ($errorArchivo === '' && !empty($_FILES['pdf']['name'])) {
             $extPdf = strtolower(pathinfo($_FILES['pdf']['name'], PATHINFO_EXTENSION));
             if ($extPdf !== 'pdf') {
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Publicar Artículo - MenteSana</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Summernote WYSIWYG CSS -->
+
     <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <?php include 'footer.php'; ?>
 
-    <!-- jQuery y Summernote JS -->
+
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
     <script>

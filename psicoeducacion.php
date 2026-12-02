@@ -5,7 +5,7 @@ require_once 'conexion.php';
 $rol = $_SESSION['usuario_rol'] ?? null;
 $usuarioId = $_SESSION['usuario_id'] ?? null;
 
-// Eliminar artículo si el usuario es admin o autor
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eliminar_id']) && $usuarioId) {
     $artId = (int)$_POST['eliminar_id'];
     try {
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['eliminar_id']) && $us
     exit;
 }
 
-// Consultar todos los artículos publicados con el nombre de su autor
+
 $articulos = [];
 try {
     $stmt = $pdo->query("

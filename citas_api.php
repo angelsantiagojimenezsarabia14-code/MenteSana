@@ -14,7 +14,7 @@ $rol       = $_SESSION['usuario_rol'] ?? 'paciente';
 $accion    = $_POST['accion'] ?? $_GET['accion'] ?? '';
 
 try {
-    // 1. CREATE: Agendar nueva cita
+
     if ($accion === 'crear' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $nombre      = trim($_POST['nombre'] ?? '');
         $email       = trim($_POST['email'] ?? '');
@@ -52,7 +52,7 @@ try {
         exit;
     }
 
-    // 2. READ: Listar citas según el rol
+    
     if ($accion === 'listar') {
         if ($rol === 'admin' || $rol === 'especialista') {
             $stmt = $pdo->query("SELECT * FROM citas ORDER BY creado_en DESC");
@@ -64,7 +64,7 @@ try {
         exit;
     }
 
-    // 3. UPDATE: Editar cita (modalidad, descripción y estado)
+
     if ($accion === 'editar' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $id          = (int)($_POST['id'] ?? 0);
         $motivo      = trim($_POST['motivo'] ?? '');
@@ -90,7 +90,7 @@ try {
         exit;
     }
 
-    // 4. DELETE: Eliminar cita
+
     if ($accion === 'eliminar' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int)($_POST['id'] ?? 0);
         if ($id <= 0) {

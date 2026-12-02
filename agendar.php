@@ -24,7 +24,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
 
     <main>
         <div class="row g-4">
-            <!-- Formulario CREATE -->
             <div class="col-lg-6">
                 <div class="divcambio shadow-sm h-100">
                     <h2><i class="fa-solid fa-calendar-plus text-success me-2"></i>Agendar Nueva Cita</h2>
@@ -79,7 +78,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
                 </div>
             </div>
 
-            <!-- Listado READ / UPDATE / DELETE -->
             <div class="col-lg-6">
                 <div class="divcambio shadow-sm h-100">
                     <h2>
@@ -96,7 +94,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
             </div>
         </div>
 
-        <!-- Mapa UTTT -->
         <div class="divcambio mt-4 shadow-sm">
             <h2><i class="fa-solid fa-location-dot text-danger me-2"></i>Ubicación de Atención Presencial</h2>
             <p class="text-muted mb-3">Nos encontramos ubicados a un costado de la Universidad Tecnológica de Tula-Tepeji (UTTT):</p>
@@ -112,7 +109,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
         </div>
     </main>
 
-    <!-- Modal para UPDATE (Editar Cita) -->
     <div class="modal fade" id="editarCitaModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -176,7 +172,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
 
         cargarCitas();
 
-        // CREATE via AJAX
         formCrear.addEventListener('submit', async (e) => {
             e.preventDefault();
             const datos = new FormData(formCrear);
@@ -197,7 +192,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
             cargarCitas();
         });
 
-        // READ via AJAX
         async function cargarCitas() {
             const resp = await fetch('citas_api.php?accion=listar');
             const res = await resp.json();
@@ -232,7 +226,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
             }).join('');
         }
 
-        // Abrir Modal UPDATE
         window.abrirEditar = (cita) => {
             document.getElementById('editId').value = cita.id;
             document.getElementById('editMotivo').value = cita.motivo;
@@ -243,7 +236,6 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
             modalEditar.show();
         };
 
-        // UPDATE via AJAX
         formEditar.addEventListener('submit', async (e) => {
             e.preventDefault();
             const datos = new FormData(formEditar);
@@ -261,7 +253,7 @@ $rolSesion    = $_SESSION['usuario_rol'] ?? 'paciente';
             }
         });
 
-        // DELETE via AJAX + SweetAlert2
+
         window.eliminarCita = async (id) => {
             const confirmacion = await Swal.fire({
                 title: '¿Eliminar esta cita?',

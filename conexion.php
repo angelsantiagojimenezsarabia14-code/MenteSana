@@ -1,8 +1,8 @@
 <?php
-$host = 'localhost';
-$db   = 'mentesana_db';
-$user = 'root';
-$pass = '';
+$host = 'sql111.infinityfree.com';
+$db   = 'if0_43581071_mentesana';
+$user = 'if0_43581071';
+$pass = '9tTwAIxYnoD9';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
